@@ -184,11 +184,11 @@ export default function TablePage({ params }: { params: Promise<{ id: string }> 
       </section>
 
       {/* Main Catalog and Cart Grid */}
-      <div className="container" style={styles.contentLayout}>
+      <div className="container content-layout">
         {/* Menu Section (Left Side) */}
-        <main style={styles.menuSection}>
+        <main className="menu-section">
           {/* Search & Categories sticky container */}
-          <div style={styles.filtersBar} className="animate-slide-up">
+          <div className="filters-bar animate-slide-up">
             <div style={styles.searchBox}>
               <Search size={18} color="var(--muted)" style={styles.searchIcon} />
               <input 
@@ -299,7 +299,7 @@ export default function TablePage({ params }: { params: Promise<{ id: string }> 
         </main>
 
         {/* Sticky Sidebar Cart (Desktop Only) */}
-        <aside style={styles.sidebarCart}>
+        <aside className="sidebar-cart">
           <div style={styles.cartCard}>
             <div style={styles.cartCardHeader}>
               <ShoppingBag size={20} color="var(--primary)" />
@@ -384,7 +384,7 @@ export default function TablePage({ params }: { params: Promise<{ id: string }> 
 
       {/* Floating Bottom Bar (Mobile Only) */}
       {totalItems > 0 && (
-        <div style={styles.mobileFloatingBar}>
+        <div className="mobile-floating-bar">
           <div style={styles.mobileFloatingContent} onClick={() => setIsMobileCartOpen(true)}>
             <div style={styles.mobileFloatingText}>
               <div style={styles.mobileCartSummary}>

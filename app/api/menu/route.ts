@@ -93,10 +93,13 @@ const SEED_MENU_ITEMS = [
   },
 ];
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const force = searchParams.get('force') === 'true';
+
     // Attempt database connection
-    await dbConnect();
+    await dbConnect(force);
     
     // Check if menu collection is empty
     let menuItems = await Menu.find({});

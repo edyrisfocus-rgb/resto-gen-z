@@ -4,6 +4,9 @@ import Order from '@/models/Order';
 
 export async function POST(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const force = searchParams.get('force') === 'true';
+
     const body = await request.json();
     const { tableNumber, items } = body;
 
@@ -38,7 +41,7 @@ export async function POST(request: Request) {
 
     try {
       // Connect to MongoDB
-      await dbConnect();
+      await dbConnect(force);
       
       const newOrder = new Order({
         tableNumber: String(tableNumber),

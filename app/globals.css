@@ -175,3 +175,66 @@ button {
     padding: 0 16px;
   }
 }
+
+/* Structural Responsive Layout Rules for Restaurant Order Page */
+.content-layout {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+  align-items: flex-start;
+}
+
+.menu-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.filters-bar {
+  position: sticky;
+  top: 70px;
+  z-index: 90;
+  background-color: var(--background);
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-cart {
+  width: 360px;
+  position: sticky;
+  top: 94px;
+  align-self: flex-start;
+}
+
+.mobile-floating-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 95;
+}
+
+/* Tablet & Mobile Responsiveness overrides (screens < 1024px) */
+@media (max-width: 1024px) {
+  .content-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .sidebar-cart {
+    display: none !important;
+  }
+  
+  .filters-bar {
+    top: 66px;
+    padding-bottom: 10px;
+  }
+}
+
+/* Desktop Only rules (screens >= 1025px) */
+@media (min-width: 1025px) {
+  .mobile-floating-bar {
+    display: none !important;
+  }
+}

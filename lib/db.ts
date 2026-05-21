@@ -14,6 +14,7 @@ if (!MONGODB_URI) {
 interface MongooseCache {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
+  lastAttemptTime?: number;
 }
 
 declare global {
@@ -27,9 +28,15 @@ if (!global.mongoose) {
   global.mongoose = cached;
 }
 
-async function dbConnect(): Promise<typeof mongoose> {
+const COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes cooldown
+
+async function dbConnect(force = false): Promise<typeof mongoose> {
   if (cached.conn) {
     return cached.conn;
+  }
+
+  if (!force && !cached.promise && cached.lastAttemptTime && (Date.now() - cached.lastAttemptTime < COOLDOWN_MS)) {
+    throw new Error('Database connection in cooldown after recent connection failure.');
   }
 
   if (!cached.promise) {
@@ -38,6 +45,7 @@ async function dbConnect(): Promise<typeof mongoose> {
       serverSelectionTimeoutMS: 5000,
     };
 
+    cached.lastAttemptTime = Date.now();
     cached.promise = mongoose.connect(MONGODB_URI!, opts).then((mongooseInstance) => {
       return mongooseInstance;
     });
@@ -47,6 +55,7 @@ async function dbConnect(): Promise<typeof mongoose> {
     cached.conn = await cached.promise;
   } catch (e) {
     cached.promise = null;
+    cached.lastAttemptTime = Date.now();
     throw e;
   }
 
